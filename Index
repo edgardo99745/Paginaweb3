@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenido - 15908639.wallet</title>
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.5.2/dist/web3.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f8f9fa;
+            font-family: 'Product Sans', Arial, sans-serif;
+        }
+
+        .welcome-text {
+            font-size: 5rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        /* Animación suave */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .blue { color: #4285F4; }
+        .red { color: #EA4335; }
+        .yellow { color: #FBBC05; }
+        .green { color: #34A853; }
+
+        .btn-wallet {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 25px;
+            background-color: #4285F4;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .btn-wallet:hover {
+            background-color: #357abd;
+            transform: scale(1.05);
+        }
+
+        #wallet-address {
+            margin-top: 20px;
+            color: #555;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="welcome-text">
+        <span class="blue">B</span><span class="red">i</span><span class="yellow">e</span><span class="blue">n</span><span class="green">v</span><span class="red">e</span><span class="blue">n</span><span class="green">i</span><span class="red">d</span><span class="yellow">o</span>
+    </div>
+
+    <button class="btn-wallet" onclick="connectWallet()">Conectar mi Billetera</button>
+    <p id="wallet-address"></p>
+
+    <script>
+        async function connectWallet() {
+            if (window.ethereum) {
+                try {
+                    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                    document.getElementById('wallet-address').innerText = "Conectado: " + accounts[0];
+                } catch (error) {
+                    console.error("Usuario rechazó la conexión");
+                }
+            } else {
+                alert("Por favor, instala MetaMask para conectar tu wallet.");
+            }
+        }
+    </script>
+</body>
+</html>
